@@ -102,6 +102,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -125,32 +126,25 @@
   <ItemGroup>
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MutableArraySequence.h" />
-    <ClCompile Include="test_algorithms.cpp" />
-    <ClCompile Include="test_array_sequence.cpp" />
-    <ClCompile Include="test_bit_sequence.cpp" />
-    <ClCompile Include="test_dynamic_array.cpp" />
-    <ClCompile Include="test_linked_list.cpp" />
-    <ClCompile Include="test_list_sequence.cpp" />
-    <ClCompile Include="test_mapreduce_ops.cpp" />
+    <ClCompile Include="test_polynomial.cpp" />
+    <ClCompile Include="test_queue.cpp" />
+    <ClCompile Include="test_stack.cpp" />
+    <ClCompile Include="UI.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Algorithms.h" />
     <ClInclude Include="BaseArraySequence.h" />
-    <ClInclude Include="BaseListSequence.h" />
-    <ClInclude Include="Bit.h" />
-    <ClInclude Include="BitSequence.h" />
+    <ClInclude Include="Complex.h" />
     <ClInclude Include="DynamicArray.h" />
     <ClInclude Include="ICollection.h" />
-    <ClInclude Include="ImmutableArraySequence.h" />
-    <ClInclude Include="ImmutableListSequence.h" />
-    <ClInclude Include="LinkedList.h" />
     <ClInclude Include="MapReduceOps.h" />
-    <ClInclude Include="MutableListSequence.h" />
+    <ClInclude Include="Person.h" />
+    <ClInclude Include="Polynomial.h" />
+    <ClInclude Include="Queue.h" />
     <ClInclude Include="Sequence.h" />
     <ClInclude Include="SequenceOperators.h" />
+    <ClInclude Include="SquareMatrix.h" />
+    <ClInclude Include="Stack.h" />
     <ClInclude Include="test_utils.h" />
-    <ClInclude Include="Tuple.h" />
-    <ClInclude Include="UI.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

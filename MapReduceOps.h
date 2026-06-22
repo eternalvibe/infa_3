@@ -2,14 +2,13 @@
 #define LAB2_MAPREDUCEOPS_H
 
 #include "Sequence.h"
-#include "Tuple.h"
 #include "MutableArraySequence.h"
 #include <algorithm>   // std::min
 #include <utility>     // std::pair
 #include <stdexcept>
 
 namespace mapreduce {
-
+    // Skip (пропуск первых count элементов)
     template<typename T>
     Sequence<T>* Skip(const Sequence<T>& seq, int count) {
         if (count < 0) count = 0;
@@ -18,7 +17,7 @@ namespace mapreduce {
         auto* result = seq.GetSubsequence(count, len);
         return result;
     }
-
+    // Split (разбиение последовательности)
     template<typename T>
     Sequence<Sequence<T>*>* Split(const Sequence<T>& seq, T delimiter) {
         auto* outer = new MutableArraySequence<Sequence<T>*>();
@@ -35,7 +34,7 @@ namespace mapreduce {
         outer->Append(current);
         return outer;
     }
-
+    // Slice (замена фрагмента)
     template<typename T>
     Sequence<T>* Slice(const Sequence<T>& seq, int start, int count, const Sequence<T>* replacement = nullptr) {
         int len = seq.GetLength();
@@ -55,18 +54,18 @@ namespace mapreduce {
             result->Append(seq[i]);
         return result;
     }
-
+    // Zip: кортеж списков -> список кортежей
     template<typename T>
-    Sequence<Tuple<T, T>>* Zip(const Sequence<T>& a, const Sequence<T>& b) {
+    std::pair<Sequence<T>*, Sequence<T>*> Zip(const Sequence<T>& a, const Sequence<T>& b) {
         int len = std::min(a.GetLength(), b.GetLength());
         auto* result = new MutableArraySequence<Tuple<T, T>>();
         for (int i = 0; i < len; ++i)
             result->Append(Tuple<T, T>(a[i], b[i]));
         return result;
     }
-
+    // Unzip: список кортежей -> кортеж списков
     template<typename T>
-    std::pair<Sequence<T>*, Sequence<T>*> Unzip(const Sequence<Tuple<T, T>>& zipped) {
+    std::pair<Sequence<T>*, Sequence<T>*> Unzip(const std::pair<Sequence<T>&, Sequence<T>&> zipped) {
         // явно создаем нужную реализацию дл€ элементов
         auto* first = new MutableArraySequence<T>();
         auto* second = new MutableArraySequence<T>();
@@ -77,7 +76,7 @@ namespace mapreduce {
         }
         return { first, second };
     }
-
+    // FlatMap
     template<typename T>
     Sequence<T>* FlatMap(const Sequence<T>& seq, Sequence<T>* (*func)(const T&)) {
         auto* result = seq.CreateEmpty();
@@ -89,7 +88,7 @@ namespace mapreduce {
         }
         return result;
     }
-
+    // Range (последовательность чисел)
     template<typename T>
     Sequence<T>* Range(T start, int count) {
         auto* seq = new MutableArraySequence<T>();

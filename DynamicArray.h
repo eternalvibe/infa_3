@@ -11,6 +11,7 @@ class DynamicArray : public ICollection<T> {
     size_t size;
 
 public:
+    // Копирование элементов из переданного массива
     DynamicArray(T* items, size_t count) : size(count) {
         if (count > 0) {
             data = new T[count];
@@ -21,7 +22,17 @@ public:
             data = nullptr;
         }
     }
-
+    DynamicArray(const T* items, size_t count) : size(count) {
+        if (count > 0) {
+            data = new T[count];
+            for (size_t i = 0; i < count; ++i)
+                data[i] = items[i];
+        }
+        else {
+            data = nullptr;
+        }
+    }
+    // Создание и инициализация значениями по умолчанию
     explicit DynamicArray(size_t newSize) : size(newSize) {
         if (newSize > 0) {
             data = new T[newSize];
@@ -48,7 +59,7 @@ public:
         other.data = nullptr;
         other.size = 0;
     }
-
+    // Копирующее присваивание
     DynamicArray& operator=(const DynamicArray<T>& other) {
         if (this != &other) {
             delete[] data;
@@ -76,11 +87,11 @@ public:
 
     size_t GetSize() const { return size; }
     size_t GetCount() const override { return size; }
-
+    // Виртуальное копирование
     ICollection<T>* Clone() const override {
         return new DynamicArray<T>(*this);
     }
-
+    // Выделение, копирование, инициализация
     void Resize(size_t newSize) {
         T* newData = nullptr;
         if (newSize > 0) {

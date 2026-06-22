@@ -1,25 +1,25 @@
-#include "UI.h"
+// main.cpp
 #include <iostream>
 
-// ќбъ€влени€ всех тестовых функций (можно вынести в test_utils.h)
-void TestDynamicArray();
-void TestLinkedList();
-void TestArraySequence();
-void TestListSequence();
-void TestBitSequence();
-void TestMapReduceOps();
-void TestAlgorithms();
+void run_all_tests();
+void run_interactive();
 
 int main() {
-    TestDynamicArray();
-    TestLinkedList();
-    TestArraySequence();
-    TestListSequence();
-    TestBitSequence();
-    TestMapReduceOps();
-    TestAlgorithms();
-    std::cout << "All extended tests passed successfully.\n";
+    std::cout << "Select mode:\n";
+    std::cout << "1. Run all tests\n";
+    std::cout << "2. Interactive mode\n";
+    std::cout << "Choice: ";
+    int choice;
+    std::cin >> choice;
 
-    RunUI();
+    if (choice == 1) {
+        run_all_tests();
+    }
+    else if (choice == 2) {
+        run_interactive();
+    }
+    else {
+        std::cout << "Invalid choice.\n";
+    }
     return 0;
 }
