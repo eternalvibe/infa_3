@@ -44,9 +44,6 @@
     <ClInclude Include="Sequence.h">
       <Filter>Исходные файлы</Filter>
     </ClInclude>
-    <ClInclude Include="BaseArraySequence.h">
-      <Filter>Исходные файлы</Filter>
-    </ClInclude>
     <ClInclude Include="MapReduceOps.h">
       <Filter>Исходные файлы</Filter>
     </ClInclude>

@@ -23,16 +23,5 @@ template<typename T>
 bool operator!=(const Sequence<T>& a, const Sequence<T>& b) {
     return !(a == b);
 }
-// Вывод
-template<typename T>
-std::ostream& operator<<(std::ostream& os, const Sequence<T>& seq) {
-    os << "[";
-    for (int i = 0; i < seq.GetLength(); ++i) {
-        if (i > 0) os << ", ";
-        os << seq[i];
-    }
-    os << "]";
-    return os;
-}
 
 #endif

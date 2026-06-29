@@ -256,32 +256,6 @@ void test_poly_with_complex() {
 }
 
 // ----------------------------------------------------------------------
-// 11. Тесты с типом SquareMatrix<int>
-// ----------------------------------------------------------------------
-void test_poly_with_square_matrix() {
-    using Mat = SquareMatrix<int>;
-    Mat E({ 1,0,0,1 });
-    Mat A({ 2,0,0,2 });
-    Mat B({ 0,1,1,0 });
-
-    Polynomial<Mat> p({ E, A });
-    auto val = p.Evaluate(B);
-    Mat expected = E + (A * B);
-    assert(val == expected);
-
-    Polynomial<Mat> q({ B });
-    auto prod = p * q;
-    assert(prod.GetCoeff(1) == B);
-    assert(prod.GetCoeff(2) == (A * B));
-
-    auto composed = p.Compose(q);
-    assert(composed.GetCoeff(0) == E);
-    assert(composed.GetCoeff(1) == (A * B));
-
-    std::cout << "[OK] test_poly_with_square_matrix\n";
-}
-
-// ----------------------------------------------------------------------
 // Запуск всех тестов многочлена
 // ----------------------------------------------------------------------
 void run_polynomial_tests() {

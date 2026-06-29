@@ -1,4 +1,3 @@
-// ui.cpp
 #include "Stack.h"
 #include "Queue.h"
 #include "Polynomial.h"
@@ -8,7 +7,7 @@
 #include <limits>
 #include <type_traits>
 
-// ----- Вспомогательные функции для ввода -----
+// Вспомогательные функции для ввода
 template<typename T>
 T readValue(const std::string& prompt) {
     std::cout << prompt;
@@ -33,7 +32,7 @@ std::string readValue<std::string>(const std::string& prompt) {
     return val;
 }
 
-// ----- Печать -----
+// Печать
 template<typename T>
 void printStack(const Stack<T>& s) {
     std::cout << "Stack [";

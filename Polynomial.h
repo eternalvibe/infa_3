@@ -18,7 +18,7 @@ private:
     }
 
 public:
-    // ---------- Конструкторы ----------
+    /// Конструкторы
     Polynomial() : coeffs(new MutableArraySequence<T>()) {}
 
     Polynomial(std::initializer_list<T> list) : coeffs(new MutableArraySequence<T>()) {
@@ -40,7 +40,7 @@ public:
     ~Polynomial() {
         delete coeffs;
     }
-
+    /// Присваивание
     Polynomial& operator=(const Polynomial& other) {
         if (this != &other) {
             delete coeffs;
@@ -59,7 +59,7 @@ public:
     }
 
 
-    // ---------- Доступ к коэффициентам ----------
+    /// Доступ к коэффициентам
     int Degree() const {
         return coeffs->GetLength() - 1;
     }
@@ -83,7 +83,7 @@ public:
         trim();
     }
 
-    // ---------- Арифметические операции (модифицирующие) ----------
+    // Арифметические операции (модифицирующие)
     Polynomial& Add(const Polynomial& other) {
         int maxDeg = std::max(coeffs->GetLength(), other.coeffs->GetLength());
         while (coeffs->GetLength() < maxDeg)
@@ -101,7 +101,7 @@ public:
         return *this;
     }
 
-    // ---------- Умножение двух многочленов ----------
+    // Умножение двух многочленов
     Polynomial Multiply(const Polynomial& other) const {
         int n = coeffs->GetLength();
         int m = other.coeffs->GetLength();
@@ -121,7 +121,7 @@ public:
         return res;
     }
 
-    // ---------- Композиция многочленов: this(inner(x)) ----------
+    // Композиция многочленов: this(inner(x))
     Polynomial Compose(const Polynomial& inner) const {
         // P(Q) = a0 + a1*Q + a2*Q^2 + ... + an*Q^n
         Polynomial result;   // 0
@@ -139,7 +139,7 @@ public:
         return result;
     }
 
-    // ---------- Вычисление значения в точке x ----------
+    // Вычисление значения в точке x
     T Evaluate(const T& x) const {
         T result = T();
         // Схема Горнера: a0 + x*(a1 + x*(a2 + ...))
@@ -148,7 +148,7 @@ public:
         return result;
     }
 
-    // ---------- Норма (сумма модулей коэффициентов) ----------
+    // Норма (сумма модулей коэффициентов)
     double Norm() const {
         double sum = 0.0;
         for (int i = 0; i < coeffs->GetLength(); ++i)
@@ -156,7 +156,7 @@ public:
         return sum;
     }
 
-    // ---------- Операторы (возвращают новые объекты) ----------
+    // Операторы (возвращают новые объекты)
     Polynomial operator+(const Polynomial& other) const {
         Polynomial res = *this;
         res.Add(other);

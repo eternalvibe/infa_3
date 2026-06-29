@@ -10,7 +10,7 @@ private:
     MutableArraySequence<T>* data;
 
 public:
-    // ---------- Конструкторы, деструктор, операторы ----------
+    // Конструкторы, деструктор, операторы
     Stack() : data(new MutableArraySequence<T>()) {}
     Stack(const T* arr, int count) : data(new MutableArraySequence<T>(arr, count)) {}
     Stack(std::initializer_list<T> list) : data(new MutableArraySequence<T>()) {
@@ -38,7 +38,7 @@ public:
         return *this;
     }
 
-    // ---------- Базовые операции стека ----------
+    // Базовые операции стека
     void Push(const T& item) { data->Append(item); }
     T Pop() {
         if (IsEmpty()) throw std::out_of_range("Stack is empty");
@@ -58,7 +58,7 @@ public:
     size_t Size() const { return data->GetLength(); }
     void Clear() { delete data; data = new MutableArraySequence<T>(); }
 
-    // ---------- Map, Where, Reduce ----------
+    // Map, Where, Reduce
     Stack<T>* Map(T(*func)(T)) const {
         Stack<T>* newStack = new Stack<T>();
         delete newStack->data;

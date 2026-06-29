@@ -73,7 +73,7 @@ public:
     T Get(int index) const override { return items->Get(index); }
     int GetLength() const override { return static_cast<int>(items->GetSize()); }
 
-    Sequence<T>* GetSubsequence(int start, int end) const override {
+    MutableArraySequence<T>* GetSubsequence(int start, int end) const override {
         size_t sz = items->GetSize();
         if (start < 0 || end < start || static_cast<size_t>(end) > sz)
             throw std::out_of_range("Index out of range");
@@ -83,7 +83,6 @@ public:
             res->items->Set(i - start, items->Get(i));
         return res;
     }
-
     // Модифицирующие операции (работают на месте)
     Sequence<T>* Append(T item) override {
         return AppendInternal(item);
